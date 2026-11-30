@@ -247,7 +247,13 @@ def run_all(
         _log_status(status_file, f"Fallback export GGUF pakai processor utama ({e1})...")
         model.save_pretrained_gguf(gguf_dir, tokenizer, quantization_method="q4_k_m")
 
-    gguf_files = glob.glob(f"{gguf_dir}/*.gguf") + glob.glob("/content/*q4_k_m*.gguf")
+    gguf_files = (
+        glob.glob(f"{gguf_dir}/*.gguf")
+        + glob.glob(f"{gguf_dir}_gguf/*.gguf")
+        + glob.glob("/content/*gguf*/*.gguf")
+        + glob.glob("/content/*.gguf")
+    )
+    gguf_files = sorted(set(gguf_files), key=lambda p: ("q4_k_m" not in p.lower(), p))
     assert gguf_files, "File GGUF tidak ditemukan!"
     src_gguf = gguf_files[0]
     size_gb = os.path.getsize(src_gguf) / 1e9
