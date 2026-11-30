@@ -1,4 +1,6 @@
 FROM D:\ollama-models\qwen-bot-v2-Q4_K_M.gguf
+RENDERER qwen3.5
+PARSER qwen3.5
 
 # Konteks & memori optimal untuk RTX 3060 6 GB (0 MiB VRAM saat idle setelah 20s)
 PARAMETER num_ctx 4096
